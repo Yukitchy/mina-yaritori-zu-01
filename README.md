@@ -6,3 +6,6 @@
 - `events[].key` に名前（"訂正" "合意" など）を付けた行が転換点として色付きになる
 - `phases` は案4（フローチャート）、`stages`/`stageNow` は案5（進み具合バー）で使う
 - 検査と撮影: `node tools/check.js`
+
+## 試作
+- `ishio/` 案2で石尾さん（Oshinobi Travel）の実データ。データは `ishio/data.js`。`events[].files` に添付やリンクを書くと吹き出しの下に出る
