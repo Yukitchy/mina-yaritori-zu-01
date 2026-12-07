@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23E5482F'/%3E%3Cpath d='M9 10h14M9 16h10M9 22h14' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<title>やりとり図</title>
+<style>
+:root{--ink:#1B1B1B;--sub:#6E6E6E;--line:#E7E7E7;--acc:#E5482F;--acc-bg:#FFF3EF}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:var(--ink);background:#F6F5F3;line-height:1.6;font-feature-settings:"palt";-webkit-text-size-adjust:100%}
+.page{max-width:480px;margin:0 auto;background:#fff;min-height:100vh;padding:40px 24px 56px}
+.eyebrow{font-size:12px;letter-spacing:.12em;color:var(--acc);font-weight:700}
+h1{font-size:24px;line-height:1.35;margin-top:8px;letter-spacing:.02em}
+.topic{font-size:14px;color:var(--sub);margin-top:4px}
+.meta{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:12px;color:var(--sub)}
+.status{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--ink);color:#fff;font-size:13px;font-weight:700}
+.status::before{content:"";width:6px;height:6px;border-radius:50%;background:#FFC24A}
+h2{font-size:13px;letter-spacing:.14em;color:var(--sub);font-weight:700;margin:40px 0 16px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.tl{list-style:none;position:relative;padding-left:28px}
+.tl::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.day{font-size:13px;font-weight:700;margin:24px 0 8px;position:relative;font-variant-numeric:tabular-nums}
+.day:first-child{margin-top:0}
+.day::before{content:"";position:absolute;left:-27px;top:6px;width:12px;height:12px;border-radius:2px;background:#fff;border:2px solid var(--ink)}
+.ev{position:relative;padding:10px 0 10px}
+.ev::before{content:"";position:absolute;left:-25px;top:17px;width:8px;height:8px;border-radius:50%;background:#C9C9C9}
+.dir{font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums}
+.dir b{color:var(--ink);font-weight:700}
+.dir .arr{margin:0 4px;color:var(--sub)}
+.what{font-size:15px;font-weight:700;margin-top:2px}
+.detail{font-size:14px;color:#3A3A3A;margin-top:2px}
+.ev.key{background:var(--acc-bg);border-left:3px solid var(--acc);padding:12px 14px;margin:8px 0 8px -4px;border-radius:0 6px 6px 0}
+.ev.key::before{left:-28px;top:18px;width:14px;height:14px;background:var(--acc);box-shadow:0 0 0 3px #fff}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:var(--acc);margin-right:8px}
+.sum{display:grid;grid-template-columns:5.5em 1fr;font-size:14px}
+.sum dt,.sum dd{padding:12px 0;border-bottom:1px solid var(--line)}
+.sum dt{color:var(--sub);font-size:13px}
+.sum dd{font-weight:600}
+.sum dd small{display:block;font-weight:400;color:var(--sub);font-size:12px;margin-top:2px}
+.sum dd.strong{color:var(--acc)}
+</style>
+</head>
+<body>
+<main class="page">
+  <header>
+    <p class="eyebrow">やりとり図</p>
+    <h1 id="title"></h1>
+    <p class="topic" id="topic"></p>
+    <div class="meta"><span class="status" id="status"></span><span id="upd"></span></div>
+  </header>
+  <section><h2>流れ</h2><ol class="tl" id="tl"></ol></section>
+  <section><h2>要点</h2><dl class="sum" id="sum"></dl></section>
+</main>
+<script src="data.js"></script>
+<script src="kit.js"></script>
+<script>
+var D=K.D,e=K.esc;
+K.$("title",e(D.title));K.$("topic",e(D.them.org+"｜"+D.topic));
+K.$("status",e(D.status.label));K.$("upd","更新 "+K.md(D.updated));
+K.$("tl",K.byDate().map(function(g){
+  return '<li class="day">'+K.md(g.date)+'（'+K.wd(g.date)+'）</li>'+g.items.map(function(x){
+    return '<li class="ev'+(x.tag&&x.tag.kind!=="start"?" key":"")+'">'+
+      '<p class="dir">'+(x.time?x.time+"　":"")+'<b>'+e(K.from(x).name)+'</b><span class="arr">→</span>'+e(K.to(x).name)+'</p>'+
+      '<p class="what">'+(x.tag?'<span class="tag">'+e(x.tag.label)+'</span>':"")+e(x.text)+'</p>'+
+      (x.detail?'<p class="detail">'+e(x.detail)+'</p>':"")+'</li>';
+  }).join("");
+}).join(""));
+K.$("sum",D.summary.map(function(s){
+  return '<dt>'+e(s.k)+'</dt><dd'+(s.strong?' class="strong"':"")+'>'+e(s.v)+(s.sub?'<small>'+e(s.sub)+'</small>':"")+'</dd>';
+}).join(""));
+</script>
+</body>
+</html>

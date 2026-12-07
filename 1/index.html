@@ -1,0 +1,43 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>やりとり図</title>
+<link rel="icon" href="../favicon.svg"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="../base.css">
+<script src="../data.js"></script><script src="../common.js"></script>
+<style>
+body{background:#fff;color:#151413}
+.w{max-width:520px;margin:0 auto;padding:28px 22px 56px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;color:#E5482F}
+h1{font-size:26px;line-height:1.35;font-weight:900;margin-top:6px}
+.sub{color:#6B6863;font-size:14px;margin-top:4px}
+.now{margin-top:22px;border:2px solid #151413;border-radius:12px;padding:16px 18px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:end}
+.now .lb{font-size:12px;color:#6B6863;grid-column:1/-1}
+.now .st{font-size:20px;font-weight:900}
+.now .am{font-size:22px;font-weight:900;text-align:right}.now .am small{font-size:12px;font-weight:500}
+.now .nx{grid-column:1/-1;font-size:13px;color:#6B6863;border-top:1px solid #E6E3DD;margin-top:8px;padding-top:8px}
+h2{font-size:13px;font-weight:700;letter-spacing:.12em;color:#6B6863;margin:36px 0 14px}
+.day{display:grid;grid-template-columns:52px 1fr;column-gap:14px}
+.day+.day{margin-top:4px}
+.date{font-weight:900;font-size:17px;line-height:1.2;padding-top:2px}.date small{display:block;font-size:12px;font-weight:500;color:#6B6863}
+.items{border-left:2px solid #E6E3DD;padding:0 0 18px 20px}
+.it{position:relative;padding:0 0 14px}
+.it::before{content:"";position:absolute;left:-26px;top:7px;width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid #B9B5AE}
+.it.key::before{background:#E5482F;border-color:#E5482F;width:12px;height:12px;left:-27px;top:6px}
+.meta{font-size:12px;color:#6B6863;display:flex;gap:8px;align-items:center}
+.dir b{color:#151413;font-weight:700}
+.tag{font-size:12px;font-weight:700;color:#fff;background:#E5482F;border-radius:4px;padding:1px 7px;line-height:1.6}
+.tt{font-weight:700;font-size:15px;margin-top:2px}
+.key .tt{color:#E5482F}
+.dt{font-size:13px;color:#57534E}
+dl .kv{display:grid;grid-template-columns:84px 1fr;gap:12px;padding:11px 0;border-top:1px solid #E6E3DD}
+dl .kv:last-child{border-bottom:1px solid #E6E3DD}
+dt{font-size:13px;color:#6B6863}dd{font-weight:700}dd small{display:block;font-weight:400;font-size:13px;color:#6B6863}
+.kv.hi dd{color:#E5482F}
+</style></head><body><div class="w">
+<p class="eyebrow">やりとり図</p><h1 id="h"></h1><p class="sub" id="s"></p>
+<div class="now"><span class="lb">いま</span><span class="st" id="st"></span><span class="am num" id="am"></span><span class="nx" id="nx"></span></div>
+<h2>流れ</h2><div id="tl"></div>
+<h2>要点</h2><dl id="sm"></dl>
+</div><script>
+$("#h").textContent=P.them.short+"とのやりとり";$("#s").textContent=P.them.org+"｜"+D.subject;
+$("#st").textContent=D.status.label;$("#am").innerHTML=D.amount.value+"<small>"+D.amount.unit+"</small>";$("#nx").textContent="次："+D.status.next;
+$("#tl").innerHTML=byDay().map(g=>`<div class="day"><div class="date num">${md(g.d)}<small>${wd(g.d)}</small></div><div class="items">${g.list.map(e=>`<div class="it${e.key?" key":""}"><div class="meta"><span class="num">${e.t||"—"}</span><span class="dir"><b>${P[e.from].short}</b> → ${P[other(e.from)].short}</span>${e.key?`<span class="tag">${esc(e.key)}</span>`:""}</div><p class="tt">${esc(e.title)}</p>${e.detail?`<p class="dt">${esc(e.detail)}</p>`:""}</div>`).join("")}</div></div>`).join("");
+$("#sm").innerHTML=summaryHTML();
+</script></body></html>

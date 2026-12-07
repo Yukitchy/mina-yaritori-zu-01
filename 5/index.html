@@ -1,0 +1,52 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>やりとり図</title>
+<link rel="icon" href="../favicon.svg"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="../base.css">
+<script src="../data.js"></script><script src="../common.js"></script>
+<style>
+body{background:#fff;color:#111}
+.w{max-width:520px;margin:0 auto;padding:0 0 56px}
+.hero{background:#111;color:#fff;padding:26px 20px 22px}
+.hero p{font-size:12px;color:#A8A8A8}
+.hero #sj{font-size:13px;color:#D0D0D0;margin-top:2px}.hero h1{font-size:22px;font-weight:900;line-height:1.35;margin-top:4px}
+.st{margin-top:18px;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.st b{font-size:26px;font-weight:900;color:#3DDC84}
+.st span{font-size:13px;color:#A8A8A8}
+.steps{display:grid;grid-template-columns:repeat(var(--n),1fr);margin-top:14px;counter-reset:s}
+.steps li{list-style:none;font-size:12px;text-align:center;color:#777;position:relative;padding-top:16px}
+.steps li::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:#3A3A3A;margin:0 1px}
+.steps li.done{color:#fff}.steps li.done::before{background:#3DDC84}
+.steps li.now{color:#3DDC84;font-weight:900}.steps li.now::before{background:repeating-linear-gradient(90deg,#3DDC84 0 4px,#3A3A3A 4px 8px)}
+.steps{padding:0;margin-bottom:0}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid #E5E5E5}
+.kpi div{padding:14px 16px}.kpi div+div{border-left:1px solid #E5E5E5}
+.kpi small{display:block;font-size:12px;color:#777}.kpi b{font-size:17px;font-weight:900}
+h2{font-size:12px;font-weight:700;letter-spacing:.14em;color:#777;margin:28px 20px 6px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:10px 8px;border-bottom:1px solid #EFEFEF;vertical-align:top}
+td:first-child{padding-left:20px;width:76px;color:#777;white-space:nowrap;line-height:1.4}
+td:last-child{padding-right:20px}
+.dir{width:62px;white-space:nowrap}
+.dir span{display:inline-block;font-size:12px;font-weight:700;border-radius:4px;padding:1px 6px;border:1px solid #111}
+.dir .me{background:#111;color:#fff}
+td b{display:block;font-weight:700;font-size:14px}td em{font-style:normal;color:#555}
+tr.key td{background:#EFFBF4}tr.key td:first-child{box-shadow:inset 4px 0 #1BA35A}
+.tg{display:inline-block;font-size:12px;font-weight:900;color:#1BA35A;margin-bottom:1px}
+dl{margin:0 20px}
+.kv{display:grid;grid-template-columns:80px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid #EFEFEF}
+dt{font-size:13px;color:#777}dd{font-weight:700}dd small{display:block;font-weight:400;font-size:13px;color:#777}
+.kv.hi dd{color:#1BA35A}
+</style></head><body><div class="w">
+<div class="hero"><p>やりとり図 ｜ 更新 <span class="num" id="up"></span></p><h1 id="h"></h1><p id="sj"></p>
+<div class="st"><b id="st"></b><span id="nx"></span></div>
+<ol class="steps" id="sp"></ol></div>
+<div class="kpi" id="kp"></div>
+<h2>やりとり台帳</h2><table id="tb"></table>
+<h2>要点</h2><dl id="sm"></dl>
+</div><script>
+$("#up").textContent=md(D.updated);$("#h").textContent=P.them.short+"とのやりとり";$("#sj").textContent=D.subject;
+$("#st").textContent=D.status.label;$("#nx").textContent="やりとり "+D.events.length+"通";
+const sp=$("#sp");sp.style.setProperty("--n",D.stages.length);
+sp.innerHTML=D.stages.map((s,i)=>`<li class="${i<D.stageNow?"done":i===D.stageNow?"now":""}">${esc(s)}</li>`).join("");
+$("#kp").innerHTML=`<div><small>金額（税込）</small><b class="num">¥${D.amount.value}</b></div><div><small>実施日</small><b class="num">${md(D.tourDate)}</b></div><div><small>支払期限</small><b class="num">${md(D.due)}</b></div>`;
+$("#tb").innerHTML=D.events.map(e=>`<tr class="${e.key?"key":""}"><td class="num">${md(e.d)}<br>${e.t||"—"}</td><td class="dir"><span class="${e.from}">${P[e.from].short.replace("さん","")}→</span></td><td>${e.key?`<span class="tg">● ${esc(e.key)}</span>`:""}<b>${esc(e.title)}</b>${e.detail?`<em>${esc(e.detail)}</em>`:""}</td></tr>`).join("");
+$("#sm").innerHTML=summaryHTML();
+</script></body></html>

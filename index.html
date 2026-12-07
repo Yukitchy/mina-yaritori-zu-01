@@ -1,0 +1,40 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>やりとり図 5案 | 見比べボード</title>
+<meta property="og:title" content="「〜さんとのやりとり図」5案"><meta property="og:description" content="やりとりの流れ図＋要点まとめを1ページに。タイムライン・会話・スイムレーン・フローチャート・台帳の5通り。サンプルは石尾さん×Sam様ツアー。">
+<meta property="og:type" content="website"><meta property="og:url" content="https://yukitchy.github.io/mina-yaritori-zu-01/"><meta property="og:image" content="https://yukitchy.github.io/mina-yaritori-zu-01/shots/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="base.css">
+<style>
+body{background:#F3F1EC;color:#151413}
+.w{max-width:1360px;margin:0 auto;padding:36px 24px 64px}
+header{border-bottom:4px solid #151413;padding-bottom:20px}
+header p{font-size:13px;color:#6B6863}
+h1{font-size:32px;font-weight:900;line-height:1.3;margin:4px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:28px 20px;margin-top:28px}
+.c{display:flex;flex-direction:column}
+.c .n{font-size:13px;font-weight:900}
+.c h2{font-size:18px;font-weight:900;line-height:1.35;margin:2px 0 4px}
+.c p{font-size:13px;color:#57534E;min-height:3.3em}
+.fr{margin-top:12px;width:100%;aspect-ratio:390/760;overflow:hidden;border-radius:12px;background:#fff;box-shadow:0 0 0 1px #DAD6CE;position:relative}
+.fr iframe{position:absolute;top:0;left:0;width:390px;height:760px;border:0;transform-origin:0 0;pointer-events:none}
+.c a.open{margin-top:10px;display:block;text-align:center;font-size:14px;font-weight:700;color:#151413;border:2px solid #151413;border-radius:8px;padding:8px;text-decoration:none}
+.c a.open:hover{background:#151413;color:#fff}
+.how{margin-top:44px;border-top:1px solid #DAD6CE;padding-top:18px;font-size:14px;color:#57534E}
+.how b{color:#151413}.how code{font-size:13px;background:#fff;padding:1px 6px;border-radius:4px}
+</style></head><body><div class="w">
+<header><p>見比べボード ｜ 2026-12-07 ｜ サンプル：石尾さん（Oshinobi Travel）× Sam様ツアー</p>
+<h1>「〜さんとのやりとり図」5案</h1>
+<p>上半分が流れ図、下半分が要点まとめ。転換点（訂正・合意・日程変更・請求書・受領）だけ色で目立たせています。</p></header>
+<div class="grid" id="g"></div>
+<p class="how"><b>次回の使い方：</b>中身は <code>data.js</code> 1つだけ。相手・やりとり・要点を書き換えると5案すべてが差し替わります。転換点にしたい行に <code>key: "合意"</code> のように名前を付けるだけで色が付きます。</p>
+</div><script>
+const A=[
+ ["タイムライン型","日付の縦線に沿って読む。冒頭に「いま」の箱で結論を先に置き、転換点は赤い点と赤字。"],
+ ["会話型","チャットの吹き出しで、誰が言ったかが左右で一目。転換点は青い区切り線で章を切る。"],
+ ["スイムレーン型","石尾さんの列とユウキの列に分け、矢印で「誰→誰」を図そのものに。転換点はオレンジ塗り。"],
+ ["フローチャート型","13通を6つの段階に畳み、各段階の結論を黄マーカーで。最後に「いま」の箱へ着地。"],
+ ["台帳＋進み具合型","上で現在地（6段階のバー）と金額・実施日・期限を即答。下は日時順の表で監査向き。"]];
+const g=document.getElementById("g");
+g.innerHTML=A.map((a,i)=>`<div class="c"><span class="n">案${i+1}</span><h2>${a[0]}</h2><p>${a[1]}</p><div class="fr"><iframe src="${i+1}/" loading="lazy" tabindex="-1" title="案${i+1}"></iframe></div><a class="open" href="${i+1}/">フルサイズで開く</a></div>`).join("");
+const fit=()=>document.querySelectorAll(".fr").forEach(f=>f.firstChild.style.transform=`scale(${f.clientWidth/390})`);
+addEventListener("resize",fit);fit();
+</script></body></html>
