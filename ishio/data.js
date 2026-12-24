@@ -1,11 +1,11 @@
-// 石尾さん（Oshinobi Travel）× Sam様ツアー｜Gmail thread 19e250c20ae47516（全16通）を 2026-12-07 に確認
-const G = id => "https://mail.google.com/mail/?authuser=icchan417@gmail.com#all/thread-f:1865141990021428502|" + id;
+// 石尾さん（Oshinobi Travel）× Guest H様ツアー｜Gmail thread 19e250c20ae47516（全16通）を 2026-12-07 に確認
+const G = id => "https://mail.google.com/mail/#all/thread-f:1865141990021428502|" + id;
 window.DATA = {
   people: {
     me:   { name: "ユウキ", short: "ユウキ" },
     them: { name: "石尾 真子さん", short: "石尾さん", org: "Oshinobi Travel（合同会社TCL Japan）" }
   },
-  subject: "Sam様 秋葉原プライベートツアー｜予約番号 261116498",
+  subject: "Guest H様 秋葉原プライベートツアー｜予約番号 261116498",
   updated: "2026-12-07",
   status: { label: "完了" },
   amount: { value: "66,000", unit: "円（税込）" },
@@ -27,14 +27,14 @@ window.DATA = {
     { d: "2026-11-03", t: "12:13", from: "me",   key: "実施", title: "集合場所の伝言を依頼", detail: "13:00 BiTO Akiba Plaza内 Vie de France。ゲストのWhatsAppに既読がつかないため" },
     { d: "2026-11-04", t: "10:40", from: "me",   key: "請求", title: "実施完了の報告と請求書の送付", detail: "請求書 NO.027／66,000円（税込・本体60,000円）／宛名 合同会社TCL Japan 御中（Oshinobi Travel 小暮様気付）／支払期限 11/30",
       files: [
-        { type: "PDF", name: "20261103_合同会社TCL Japan様_秋葉原ツアー費(11月3日・Samuel Victor様・大人2名・予約番号261116498)_請求書.pdf", url: G("msg-a:r6224613790866460867"), note: "Gmailで開く" },
+        { type: "PDF", name: "20261103_合同会社TCL Japan様_秋葉原ツアー費(11月3日・Guest H様・大人2名・予約番号261116498)_請求書.pdf", url: G("msg-a:r6224613790866460867"), note: "Gmailで開く" },
         { type: "LINK", name: "ゲスト向け写真ギャラリー（ルート付き）", url: "https://photos.animesenseijp.com/u5PzXBtVncQuxERh/" }
       ] },
     { d: "2026-11-04", t: "13:19", from: "them", key: "受領", title: "請求書を受領", detail: "「内容および金額（税込66,000円）、支払期限について問題ございません」" }
   ],
   summary: [
     { k: "相手",     v: "石尾 真子さん", sub: "Oshinobi Travel（合同会社TCL Japan）" },
-    { k: "ゲスト",   v: "Samuel Victor様（大人2名）", sub: "秋葉原プライベートツアー／予約番号 261116498" },
+    { k: "ゲスト",   v: "Guest H様（大人2名）", sub: "秋葉原プライベートツアー／予約番号 261116498" },
     { k: "実施日",   v: "2026年11月3日 13:00〜16:00", sub: "当初の11月4日から変更" },
     { k: "金額",     v: "60,000円（税別）＝ 66,000円（税込）", sub: "1グループ料金で合意済み（5/15）" },
     { k: "請求書",   v: "NO.027 発行済み（11/4）", sub: "支払期限 2026年11月30日" },

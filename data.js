@@ -5,7 +5,7 @@ window.DATA = {
     me:   { name: "ユウキ", short: "ユウキ" },
     them: { name: "石尾 真子さん", short: "石尾さん", org: "Oshinobi Travel（合同会社TCL Japan）" }
   },
-  subject: "Sam様 秋葉原プライベートツアー",
+  subject: "Guest H様 秋葉原プライベートツアー",
   updated: "2026-12-07",
   status: { label: "完了・支払い待ち", next: "入金を待つ（Oshinobiは月末締め翌月25日払い）" },
   amount: { value: "66,000", unit: "円（税込）", note: "60,000円（税別）× 1グループ" },
@@ -38,7 +38,7 @@ window.DATA = {
   ],
   summary: [
     { k: "相手",     v: "石尾 真子さん", sub: "Oshinobi Travel（合同会社TCL Japan）" },
-    { k: "ゲスト",   v: "Samuel Victor様（大人2名）", sub: "秋葉原プライベートツアー" },
+    { k: "ゲスト",   v: "Guest H様（大人2名）", sub: "秋葉原プライベートツアー" },
     { k: "実施日",   v: "2026年11月3日 13:00〜16:00", sub: "当初の11月4日から変更" },
     { k: "金額",     v: "60,000円（税別）＝ 66,000円（税込）", sub: "1グループ料金で合意済み" },
     { k: "請求書",   v: "NO.027 発行済み（11/4）", sub: "受領確認済み" },
